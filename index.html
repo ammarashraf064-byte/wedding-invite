@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عقد قران</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #0f0f0f, #2b2b2b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    direction: rtl;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image: radial-gradient(#ffffff22 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: moveStars 40s linear infinite;
+}
+
+@keyframes moveStars {
+    from { transform: translate(0,0); }
+    to { transform: translate(-200px,-200px); }
+}
+
+.card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    padding: 50px 40px;
+    border-radius: 25px;
+    text-align: center;
+    width: 360px;
+    color: white;
+    box-shadow: 0 0 60px rgba(255,215,0,0.25);
+    animation: fadeIn 1.5s ease;
+    position: relative;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(50px) scale(0.9);}
+    to { opacity: 1; transform: translateY(0) scale(1);}
+}
+
+h1 {
+    color: gold;
+    font-size: 28px;
+    margin: 10px 0 15px;
+}
+
+/* الآية */
+.verse {
+    font-size: 16px;
+    color: #ddd;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* الأسماء */
+.names {
+    font-size: 34px;
+    font-weight: bold;
+    margin: 20px 0;
+    background: linear-gradient(90deg, gold, #fff, gold);
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+
+    animation: shine 3s infinite linear, pulse 2s infinite;
+}
+
+@keyframes shine {
+    0% { background-position: -200px; }
+    100% { background-position: 200px; }
+}
+
+@keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* الدعاء */
+.duaa {
+    font-size: 16px;
+    color: #ddd;
+    margin-top: -10px;
+    margin-bottom: 10px;
+    line-height: 1.8;
+}
+
+.divider {
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, gold, transparent);
+    margin: 20px auto;
+}
+
+.section {
+    margin-top: 20px;
+}
+
+.highlight {
+    color: gold;
+    font-weight: bold;
+}
+
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- الآية فوق خالص -->
+    <div class="verse">
+        ﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا
+        لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾
+        <br>
+        يسعدنا حضوركم
+    </div>
+
+    <div class="divider"></div>
+
+    <h1>عقد قران</h1>
+
+    <div class="names">أحمد & شروق</div>
+
+    <div class="duaa">
+        اللهم بارك لهما وبارك عليهما واجمع بينهما في خير
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+        <p class="highlight">📍 المكان</p>
+        <p>مسجد علي ابن أبي طالب</p>
+    </div>
+
+    <div class="section">
+        <p class="highlight">📅 الزمان</p>
+        <p>الجمعة 29 مايو</p>
+        <p>الساعة 3:00 مساءً</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <p style="color:#ccc;">وجودكم يكمل فرحتنا ✨</p>
+
+</div>
+
+<script>
+for (let i = 0; i < 25; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
